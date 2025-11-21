@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8" />
+<title>Alcatraz Kalkulator Računa — Final</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+    :root { --bg:#f4eee5; --panel:#fff8f0; --accent:#4a2c32; --muted:#a86974; --border:#e2d6cd; --text:#4a2c32; }
+    body {
+        font-family: 'Georgia', serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 20px;
+        color: var(--text);
+    }
+    .container {
+        max-width: 980px;
+        margin: auto;
+        padding: 22px;
+        background: var(--panel);
+        border: 8px solid var(--accent);
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+    h1 {
+        text-align: center;
+        font-size: 40px;
+        letter-spacing: 3px;
+        color: var(--accent);
+        margin: 0 0 10px 0;
+    }
+    .controls {
+        display:flex;
+        gap:10px;
+        margin: 18px 0;
+    }
+    .controls button {
+        flex:1;
+        padding:12px;
+        font-size:16px;
+        border-radius:8px;
+        border: none;
+        cursor:pointer;
+    }
+    .btn-calc { background: var(--accent); color: white; }
+    .btn-reset { background: #a86974; color: white; }
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    @media(min-width:900px){
+        .grid { grid-template-columns: 1fr 1fr; }
+    }
+    h2 {
+        margin: 18px 0 6px 0;
+        font-size: 20px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+    .item-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:8px 6px;
+        border-bottom:1px solid var(--border);
+        gap:10px;
+    }
+    .item-row span { display:block; flex:1; font-size:15px; }
+    .item-row input {
+        width:72px;
+        padding:6px 8px;
+        font-size:15px;
+        border:1px solid #c7b8b1;
+        border-radius:6px;
+        text-align:center;
+    }
+    #total {
+        margin-top: 18px;
+        font-size:28px;
+        text-align:center;
+        padding:16px;
+        border-top:4px solid var(--accent);
+        font-weight:700;
+        background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+        border-radius:6px;
+    }
+    .note { font-size:13px; color:#6a4d4f; margin-top:8px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Alcatraz — Kalkulator Računa</h1>
+
+    <div class="controls">
+        <button class="btn-calc" id="calcBtn">Izračunaj račun</button>
+        <button class="btn-reset" id="resetBtn">Resetuj</button>
+    </div>
+
+    <div class="grid">
+        <div>
+            <h2>Voda</h2>
+            <div class="item-row"><span>Vodavoda 0.33L – 200</span><input type="number" min="0" value="0" data-price="200" /></div>
+            <div class="item-row"><span>Heba 0.25L – 200</span><input type="number" min="0" value="0" data-price="200" /></div>
+
+            <h2>Negazirani sokovi</h2>
+            <div class="item-row"><span>Next pomorandža – 290</span><input type="number" min="0" value="0" data-price="290" /></div>
+            <div class="item-row"><span>Next borovnica – 290</span><input type="number" min="0" value="0" data-price="290" /></div>
+            <div class="item-row"><span>Next jagoda – 290</span><input type="number" min="0" value="0" data-price="290" /></div>
+
+            <h2>Gazirani sokovi</h2>
+            <div class="item-row"><span>Coca Cola 0.33L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>Fanta 0.33L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>Sprite 0.33L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>Schweppes Bitter 0.33L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>J.Gasco Tonic Water 0.2L – 320</span><input type="number" min="0" value="0" data-price="320" /></div>
+
+            <h2>Energetski napici</h2>
+            <div class="item-row"><span>Ultra Energy 0.25L – 290</span><input type="number" min="0" value="0" data-price="290" /></div>
+            <div class="item-row"><span>Red Bull 0.25L – 450</span><input type="number" min="0" value="0" data-price="450" /></div>
+
+            <h2>Pivo i cideri</h2>
+            <div class="item-row"><span>Heineken 0.25L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Tuborg 0.33L – 310</span><input type="number" min="0" value="0" data-price="310" /></div>
+            <div class="item-row"><span>Bavaria 0.25L – 380</span><input type="number" min="0" value="0" data-price="380" /></div>
+            <div class="item-row"><span>Corona 0.35L – 500</span><input type="number" min="0" value="0" data-price="500" /></div>
+            <div class="item-row"><span>Somersby 0.33L – 380</span><input type="number" min="0" value="0" data-price="380" /></div>
+
+            <h2>Vino 0.187L</h2>
+            <div class="item-row"><span>Tikveš Alexandria belo – 550</span><input type="number" min="0" value="0" data-price="550" /></div>
+            <div class="item-row"><span>Tikveš Alexandria crveno – 550</span><input type="number" min="0" value="0" data-price="550" /></div>
+            <div class="item-row"><span>Tikveš Alexandria roze – 550</span><input type="number" min="0" value="0" data-price="550" /></div>
+
+            <h2>Vino 0.75L</h2>
+            <div class="item-row"><span>Tikveš Alexandria belo – 2300</span><input type="number" min="0" value="0" data-price="2300" /></div>
+            <div class="item-row"><span>Tikveš Alexandria crveno – 2300</span><input type="number" min="0" value="0" data-price="2300" /></div>
+            <div class="item-row"><span>Tikveš Alexandria roze – 2300</span><input type="number" min="0" value="0" data-price="2300" /></div>
+            <div class="item-row"><span>Tikveš Luda Mara white cuvee – 3300</span><input type="number" min="0" value="0" data-price="3300" /></div>
+            <div class="item-row"><span>Tikveš Luda Mara red cuvee – 3300</span><input type="number" min="0" value="0" data-price="3300" /></div>
+            <div class="item-row"><span>Kovačević Aurelius – 3300</span><input type="number" min="0" value="0" data-price="3300" /></div>
+            <div class="item-row"><span>Kovačević Chardonnay – 3300</span><input type="number" min="0" value="0" data-price="3300" /></div>
+            <div class="item-row"><span>Aleksić žuti cvet – 2800</span><input type="number" min="0" value="0" data-price="2800" /></div>
+        </div>
+
+        <div>
+            <h2>Rakije i žestoka pića</h2>
+            <div class="item-row"><span>Zarić Kraljica 0.03L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Zarić Magija 0.03L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Zarić Nostalgija 0.03L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Zarić Nirvana 0.03L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Beefeater Gin 0.03L – 200</span><input type="number" min="0" value="0" data-price="200" /></div>
+            <div class="item-row"><span>Beefeater Gin Pink 0.03L – 250</span><input type="number" min="0" value="0" data-price="250" /></div>
+            <div class="item-row"><span>Tequila Olmeca 0.03L – 250</span><input type="number" min="0" value="0" data-price="250" /></div>
+
+            <h2>Likeri i aperitivi</h2>
+            <div class="item-row"><span>Ouzo 0.03L – 250</span><input type="number" min="0" value="0" data-price="250" /></div>
+            <div class="item-row"><span>Gorki list 0.05L – 250</span><input type="number" min="0" value="0" data-price="250" /></div>
+            <div class="item-row"><span>Jagermeister 0.03L – 300</span><input type="number" min="0" value="0" data-price="300" /></div>
+            <div class="item-row"><span>Campari 0.05L – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Baileys 0.03L – 330</span><input type="number" min="0" value="0" data-price="330" /></div>
+            <div class="item-row"><span>Martini 0.05L – 310</span><input type="number" min="0" value="0" data-price="310" /></div>
+
+            <h2>Šampanjac i prosecco</h2>
+            <div class="item-row"><span>Moet 0.75L – 13500</span><input type="number" min="0" value="0" data-price="13500" /></div>
+            <div class="item-row"><span>Moet Ice 0.75L – 17000</span><input type="number" min="0" value="0" data-price="17000" /></div>
+            <div class="item-row"><span>Moet Rose 0.75L – 17000</span><input type="number" min="0" value="0" data-price="17000" /></div>
+            <div class="item-row"><span>Luc Belaire 0.75L – 9500</span><input type="number" min="0" value="0" data-price="9500" /></div>
+            <div class="item-row"><span>Luc Belaire Gold 0.75L – 10000</span><input type="number" min="0" value="0" data-price="10000" /></div>
+            <div class="item-row"><span>Luc Belaire Rose 0.75L – 10000</span><input type="number" min="0" value="0" data-price="10000" /></div>
+            <div class="item-row"><span>Dom Perignon 0.75L – 73000</span><input type="number" min="0" value="0" data-price="73000" /></div>
+            <div class="item-row"><span>Scanavino Prosecco 0.7L – 4000</span><input type="number" min="0" value="0" data-price="4000" /></div>
+
+            <h2>Kokteli</h2>
+            <div class="item-row"><span>Long Island – 680</span><input type="number" min="0" value="0" data-price="680" /></div>
+            <div class="item-row"><span>Blue Frog – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+            <div class="item-row"><span>Blue Frog Shaker – 1000</span><input type="number" min="0" value="0" data-price="1000" /></div>
+            <div class="item-row"><span>Tequila Sunrise – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+            <div class="item-row"><span>Sex on the Beach – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+            <div class="item-row"><span>Sky Light – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+            <div class="item-row"><span>Cosmopolitan – 450</span><input type="number" min="0" value="0" data-price="450" /></div>
+            <div class="item-row"><span>Aperol Spritz – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+
+            <h2>Long drinks</h2>
+            <div class="item-row"><span>Gin tonic – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Juice vodka – 350</span><input type="number" min="0" value="0" data-price="350" /></div>
+            <div class="item-row"><span>Cuba Libre – 400</span><input type="number" min="0" value="0" data-price="400" /></div>
+
+            <h2>Vodka</h2>
+            <div class="item-row"><span>Absolut 0.03L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>Belvedere 0.3L – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+            <div class="item-row"><span>Grey Goose 0.03L – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+
+            <h2>Viski</h2>
+            <div class="item-row"><span>Jameson 0.03L – 280</span><input type="number" min="0" value="0" data-price="280" /></div>
+            <div class="item-row"><span>Johnnie Walker Black Label 0.03L – 380</span><input type="number" min="0" value="0" data-price="380" /></div>
+            <div class="item-row"><span>Jack Daniel’s 0.03L – 380</span><input type="number" min="0" value="0" data-price="380" /></div>
+            <div class="item-row"><span>Chivas 12 0.03L – 480</span><input type="number" min="0" value="0" data-price="480" /></div>
+
+            <h2>Premium boce</h2>
+            <div class="item-row"><span>Belvedere 0.7L – 10500</span><input type="number" min="0" value="0" data-price="10500" /></div>
+            <div class="item-row"><span>Belvedere 1.75L – 32000</span><input type="number" min="0" value="0" data-price="32000" /></div>
+            <div class="item-row"><span>Grey Goose 0.7L – 10500</span><input type="number" min="0" value="0" data-price="10500" /></div>
+            <div class="item-row"><span>Grey Goose 1.5L – 32000</span><input type="number" min="0" value="0" data-price="32000" /></div>
+            <div class="item-row"><span>Hendrick’s Gin 0.7L – 9000</span><input type="number" min="0" value="0" data-price="9000" /></div>
+            <div class="item-row"><span>Monkey Gin 0.5L – 9000</span><input type="number" min="0" value="0" data-price="9000" /></div>
+            <div class="item-row"><span>Malfy Gin 0.7L – 9000</span><input type="number" min="0" value="0" data-price="9000" /></div>
+            <div class="item-row"><span>Patron Tequila – 20000</span><input type="number" min="0" value="0" data-price="20000" /></div>
+            <div class="item-row"><span>Johnnie Walker Black Label 0.7l – 9000</span><input type="number" min="0" value="0" data-price="9000" /></div>
+            <div class="item-row"><span>Jameson Black Barrel 0.7l – 9500</span><input type="number" min="0" value="0" data-price="9500" /></div>
+            <div class="item-row"><span>Jack Daniel’s 0.7L – 8500</span><input type="number" min="0" value="0" data-price="8500" /></div>
+            <div class="item-row"><span>Chivas 12 0.7L – 10500</span><input type="number" min="0" value="0" data-price="10500" /></div>
+            <div class="item-row"><span>Chivas 15 0.7L – 12500</span><input type="number" min="0" value="0" data-price="12500" /></div>
+            <div class="item-row"><span>Chivas 18 0.7L – 19000</span><input type="number" min="0" value="0" data-price="19000" /></div>
+            <div class="item-row"><span>Chivas Royal – 45000</span><input type="number" min="0" value="0" data-price="45000" /></div>
+            <div class="item-row"><span>Salute 0.7L – 12500</span><input type="number" min="0" value="0" data-price="12500" /></div>
+            <div class="item-row"><span>Macallan 12 0.7L – 36000</span><input type="number" min="0" value="0" data-price="36000" /></div>
+        </div>
+    </div>
+
+    <div id="total">Ukupno: 0 RSD</div>
+    <div class="note">Unesi količine pored artikala — polja su podrazumevano 0. Klik na "Izračunaj račun" ili koristi live izračunavanje dok kucaš.</div>
+</div>
+
+<script>
+(function(){
+    const inputs = Array.from(document.querySelectorAll('.item-row input'));
+    const totalEl = document.getElementById('total');
+    const calcBtn = document.getElementById('calcBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function formatNumber(n){
+        // format with space as thousand separator: 1 234 567
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function computeTotal(){
+        let total = 0;
+        inputs.forEach(input => {
+            const qty = Number(input.value) || 0;
+            const price = Number(input.dataset.price) || 0;
+            total += qty * price;
+        });
+        totalEl.textContent = `Ukupno: ${formatNumber(total)} RSD`;
+        return total;
+    }
+
+    // Live update while typing (debounced small)
+    let timer = null;
+    function liveUpdate(){
+        clearTimeout(timer);
+        timer = setTimeout(computeTotal, 120);
+    }
+
+    inputs.forEach(i => {
+        i.addEventListener('input', liveUpdate);
+        i.addEventListener('change', computeTotal);
+    });
+
+    calcBtn.addEventListener('click', computeTotal);
+
+    resetBtn.addEventListener('click', () => {
+        inputs.forEach(i => i.value = 0);
+        computeTotal();
+    });
+
+    // initial compute
+    computeTotal();
+
+    // allow Enter key to trigger calc when focus on input
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter'){
+            // prevent form submit default behavior
+            e.preventDefault();
+            computeTotal();
+        }
+    });
+})();
+</script>
+</body>
+</html>
